@@ -1,0 +1,208 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Ajouter un Film - CineMatch Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="mb-2">
+                <i class="fas fa-plus-circle text-primary"></i> Ajouter un Film
+            </h1>
+            <p class="text-muted">Créez une nouvelle fiche film pour la plateforme</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Form -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Titre -->
+                        <div class="mb-4">
+                            <label for="{{ form.titre.id_for_label }}" class="form-label">
+                                <i class="fas fa-film"></i> Titre du film
+                            </label>
+                            {{ form.titre }}
+                            {% if form.titre.errors %}
+                            <div class="invalid-feedback d-block">{{ form.titre.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label for="{{ form.description.id_for_label }}" class="form-label">
+                                <i class="fas fa-align-left"></i> Synopsis
+                            </label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                            <div class="invalid-feedback d-block">{{ form.description.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Date de sortie -->
+                            <div class="col-md-6">
+                                <label for="{{ form.date_sortie.id_for_label }}" class="form-label">
+                                    <i class="fas fa-calendar-alt"></i> Date de sortie
+                                </label>
+                                {{ form.date_sortie }}
+                                {% if form.date_sortie.errors %}
+                                <div class="invalid-feedback d-block">{{ form.date_sortie.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Durée -->
+                            <div class="col-md-6">
+                                <label for="{{ form.duree_minutes.id_for_label }}" class="form-label">
+                                    <i class="fas fa-clock"></i> Durée (minutes)
+                                </label>
+                                {{ form.duree_minutes }}
+                                {% if form.duree_minutes.errors %}
+                                <div class="invalid-feedback d-block">{{ form.duree_minutes.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <!-- Note IMDB -->
+                            <div class="col-md-6">
+                                <label for="{{ form.note_imdb.id_for_label }}" class="form-label">
+                                    <i class="fas fa-star"></i> Note IMDB (0-10)
+                                </label>
+                                {{ form.note_imdb }}
+                                {% if form.note_imdb.errors %}
+                                <div class="invalid-feedback d-block">{{ form.note_imdb.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Lien IMDB -->
+                            <div class="col-md-6">
+                                <label for="{{ form.lien_imdb.id_for_label }}" class="form-label">
+                                    <i class="fab fa-imdb"></i> Lien IMDB
+                                </label>
+                                {{ form.lien_imdb }}
+                                {% if form.lien_imdb.errors %}
+                                <div class="invalid-feedback d-block">{{ form.lien_imdb.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Affiche -->
+                        <div class="mt-4 mb-4">
+                            <label for="{{ form.affiche.id_for_label }}" class="form-label">
+                                <i class="fas fa-image"></i> Affiche
+                            </label>
+                            {{ form.affiche }}
+                            {% if form.affiche.errors %}
+                            <div class="invalid-feedback d-block">{{ form.affiche.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle me-1"></i> Format: JPG, PNG (recommandé: 300x450px)
+                            </small>
+                        </div>
+
+                        <!-- Genres -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-tags"></i> Genres
+                            </label>
+                            <div class="p-3 rounded"
+                                style="background: var(--bg-tertiary); border: 1px solid var(--glass-border);">
+                                <div class="row g-2">
+                                    {% for genre in form.genres %}
+                                    <div class="col-sm-6 col-md-4">
+                                        <div class="form-check">
+                                            {{ genre.tag }}
+                                            <label class="form-check-label ms-1">{{ genre.choice_label }}</label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% if form.genres.errors %}
+                            <div class="invalid-feedback d-block">{{ form.genres.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Acteurs -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-users"></i> Acteurs
+                            </label>
+                            <div class="p-3 rounded"
+                                style="background: var(--bg-tertiary); border: 1px solid var(--glass-border); max-height: 300px; overflow-y: auto;">
+                                <div class="row g-2">
+                                    {% for acteur in form.acteurs %}
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            {{ acteur.tag }}
+                                            <label class="form-check-label ms-1">{{ acteur.choice_label }}</label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% if form.acteurs.errors %}
+                            <div class="invalid-feedback d-block">{{ form.acteurs.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle me-1"></i> Optionnel : Sélectionnez les acteurs du film
+                            </small>
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--glass-border);">
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check-circle"></i> Créer le film
+                            </button>
+                            <a href="{% url 'films:admin_films' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times"></i> Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb text-primary"></i> Conseils
+                    </h5>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Remplissez tous les champs obligatoires</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Ajoutez une belle affiche pour attirer l'attention</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Sélectionnez au moins un genre</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Liez les acteurs du film</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Le film s'affichera immédiatement</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

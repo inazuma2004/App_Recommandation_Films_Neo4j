@@ -1,0 +1,106 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Éditer mon profil - CineMatch{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="mb-2">
+                <i class="fas fa-user-edit text-primary"></i> Éditer mon profil
+            </h1>
+            <p class="text-muted">Modifiez vos informations personnelles</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Form -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Prénom -->
+                        <div class="mb-4">
+                            <label for="first_name" class="form-label">
+                                <i class="fas fa-user"></i> Prénom
+                            </label>
+                            <input type="text" class="form-control" id="first_name" name="first_name"
+                                value="{{ user.first_name }}" placeholder="Jean" required>
+                        </div>
+
+                        <!-- Nom de famille -->
+                        <div class="mb-4">
+                            <label for="last_name" class="form-label">
+                                <i class="fas fa-user"></i> Nom de famille
+                            </label>
+                            <input type="text" class="form-control" id="last_name" name="last_name"
+                                value="{{ user.last_name }}" placeholder="Dupont" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-4">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}"
+                                placeholder="jean@example.com" required>
+                        </div>
+
+                        <!-- Nom d'utilisateur (lecture seule) -->
+                        <div class="mb-4">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-at"></i> Nom d'utilisateur
+                            </label>
+                            <input type="text" class="form-control" id="username" value="{{ user.username }}" disabled
+                                style="opacity: 0.6;">
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle me-1"></i> Le nom d'utilisateur ne peut pas être modifié
+                            </small>
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--glass-border);">
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Enregistrer les modifications
+                            </button>
+                            <a href="{% url 'films:profile' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times"></i> Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb text-primary"></i> Conseils
+                    </h5>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Mettez à jour votre profil régulièrement</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Utilisez un email valide pour les notifications</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Vérifiez vos préférences après modification</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

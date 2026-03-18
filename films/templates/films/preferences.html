@@ -1,0 +1,151 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Mes Préférences - CineMatch{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="mb-2">
+                <i class="fas fa-sliders-h text-primary"></i> Mes Préférences
+            </h1>
+            <p class="text-muted">Personnalisez votre expérience CineMatch pour de meilleures recommandations</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Form -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Genres Préférés -->
+                        <div class="mb-5">
+                            <h5 class="mb-3">
+                                <i class="fas fa-tags text-primary me-2"></i> Genres préférés
+                            </h5>
+                            <p class="text-muted small mb-4">Sélectionnez les genres que vous aimez le plus pour
+                                améliorer vos recommandations</p>
+
+                            <div class="row g-3">
+                                {% for genre in form.genres_preferes %}
+                                <div class="col-sm-6 col-md-4">
+                                    <div class="form-check p-3 rounded"
+                                        style="background: var(--bg-tertiary); border: 1px solid var(--glass-border); transition: all 0.2s;">
+                                        {{ genre.tag }}
+                                        <label class="form-check-label ms-2" for="{{ genre.id_for_label }}">
+                                            {{ genre.choice_label }}
+                                        </label>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--glass-border);">
+
+                        <!-- Nombre de Recommandations -->
+                        <div class="mb-5">
+                            <h5 class="mb-3">
+                                <i class="fas fa-star text-primary me-2"></i> Nombre de recommandations
+                            </h5>
+                            <p class="text-muted small mb-4">Combien de films recommandés voulez-vous voir sur votre
+                                page ?</p>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="{{ form.nb_recommendations.id_for_label }}" class="form-label">
+                                        Recommandations par page
+                                    </label>
+                                    {{ form.nb_recommendations }}
+                                    <small class="form-text text-muted d-block mt-2">
+                                        <i class="fas fa-info-circle me-1"></i> Entre 1 et 20 films
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--glass-border);">
+
+                        <!-- Notifications -->
+                        <div class="mb-5">
+                            <h5 class="mb-3">
+                                <i class="fas fa-bell text-primary me-2"></i> Notifications
+                            </h5>
+                            <div class="p-3 rounded"
+                                style="background: var(--bg-tertiary); border: 1px solid var(--glass-border);">
+                                <div class="form-check form-switch">
+                                    {{ form.activer_notifications }}
+                                    <label class="form-check-label ms-2"
+                                        for="{{ form.activer_notifications.id_for_label }}">
+                                        Recevoir les notifications de nouveaux films
+                                    </label>
+                                </div>
+                                <small class="text-muted d-block mt-2">
+                                    Recevez des alertes quand des films correspondant à vos préférences sont ajoutés
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Enregistrer les préférences
+                            </button>
+                            <a href="{% url 'films:profile' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left"></i> Retour au profil
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Info Card -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle text-primary"></i> À propos
+                    </h5>
+                    <p class="small text-muted mb-0">
+                        Vos préférences aident notre système IA à personnaliser les recommandations en fonction de vos
+                        goûts cinématographiques.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tips Card -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb text-primary"></i> Conseils
+                    </h5>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Sélectionnez au moins 2-3 genres pour de meilleures recommandations</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Mettez à jour régulièrement vos préférences</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Ajoutez des films aux favoris pour affiner l'IA</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Vérifiez vos recommandations après chaque mise à jour</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

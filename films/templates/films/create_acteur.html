@@ -1,0 +1,124 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Ajouter un Acteur - CineMatch Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="mb-2">
+                <i class="fas fa-user-plus text-primary"></i> Ajouter un Acteur
+            </h1>
+            <p class="text-muted">Créez un nouveau profil d'acteur</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Form -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Nom -->
+                        <div class="mb-4">
+                            <label for="{{ form.nom.id_for_label }}" class="form-label">
+                                <i class="fas fa-user"></i> Nom complet
+                            </label>
+                            {{ form.nom }}
+                            {% if form.nom.errors %}
+                            <div class="invalid-feedback d-block">{{ form.nom.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle me-1"></i> Ex: Tom Hanks, Meryl Streep...
+                            </small>
+                        </div>
+
+                        <!-- Date de naissance -->
+                        <div class="mb-4">
+                            <label for="{{ form.date_naissance.id_for_label }}" class="form-label">
+                                <i class="fas fa-calendar-alt"></i> Date de naissance
+                            </label>
+                            {{ form.date_naissance }}
+                            {% if form.date_naissance.errors %}
+                            <div class="invalid-feedback d-block">{{ form.date_naissance.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Photo -->
+                        <div class="mb-4">
+                            <label for="{{ form.photo.id_for_label }}" class="form-label">
+                                <i class="fas fa-image"></i> Photo de profil
+                            </label>
+                            {{ form.photo }}
+                            {% if form.photo.errors %}
+                            <div class="invalid-feedback d-block">{{ form.photo.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle me-1"></i> Format: JPG, PNG (recommandé: 300x400px)
+                            </small>
+                        </div>
+
+                        <!-- Biographie -->
+                        <div class="mb-4">
+                            <label for="{{ form.biographie.id_for_label }}" class="form-label">
+                                <i class="fas fa-align-left"></i> Biographie
+                            </label>
+                            {{ form.biographie }}
+                            {% if form.biographie.errors %}
+                            <div class="invalid-feedback d-block">{{ form.biographie.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle me-1"></i> Optionnel : Brève présentation de l'acteur
+                            </small>
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--glass-border);">
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check-circle"></i> Créer l'acteur
+                            </button>
+                            <a href="{% url 'films:admin_acteurs' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times"></i> Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb text-primary"></i> Conseils
+                    </h5>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Utilisez le nom complet de l'acteur</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Ajoutez une photo de profil claire</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Écrivez une biographie informative</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span>Vous pourrez l'associer aux films après</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

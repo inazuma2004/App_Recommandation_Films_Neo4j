@@ -1,0 +1,192 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Mon Profil - CineMatch{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="mb-2">
+                <i class="fas fa-user-circle text-primary"></i> Mon Profil
+            </h1>
+            <p class="text-muted">Gérez vos informations personnelles</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Profile Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-user me-2"></i> Informations personnelles
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-3 text-center">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label text-muted small">Nom complet</label>
+                                    <p class="mb-0 fw-medium">{{ user.first_name }} {{ user.last_name }}</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label text-muted small">Nom d'utilisateur</label>
+                                    <p class="mb-0 fw-medium">{{ user.username }}</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label text-muted small">Email</label>
+                                    <p class="mb-0 fw-medium">{{ user.email }}</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label text-muted small">Membre depuis</label>
+                                    <p class="mb-0 fw-medium">{{ user.date_joined|date:"d/m/Y" }}</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label text-muted small">Dernière connexion</label>
+                                    <p class="mb-0 fw-medium">
+                                        {% if user.last_login %}
+                                        {{ user.last_login|date:"d/m/Y H:i" }}
+                                        {% else %}
+                                        <span class="text-muted">Jamais</span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <a href="{% url 'films:edit_profile' %}" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Modifier mon profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6">
+                    <div class="card text-center h-100">
+                        <div class="card-body py-4">
+                            <div class="mb-2">
+                                <i class="fas fa-heart fa-2x text-danger"></i>
+                            </div>
+                            <h3 class="mb-1" style="color: var(--accent-primary);">{{ nb_favoris }}</h3>
+                            <p class="text-muted mb-0">Films favoris</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card text-center h-100">
+                        <div class="card-body py-4">
+                            <div class="mb-2">
+                                <i class="fas fa-star fa-2x text-primary"></i>
+                            </div>
+                            <h3 class="mb-1" style="color: var(--accent-primary);">{{ preference.nb_recommendations }}
+                            </h3>
+                            <p class="text-muted mb-0">Recommandations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preferences -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-sliders-h me-2"></i> Mes préférences
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Genres préférés</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% if preference.genres_preferes.all %}
+                            {% for genre in preference.genres_preferes.all %}
+                            <span class="badge bg-info">{{ genre.nom }}</span>
+                            {% endfor %}
+                            {% else %}
+                            <p class="text-muted mb-0 fst-italic">Aucun genre sélectionné</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Notifications</label>
+                        <p class="mb-0">
+                            {% if preference.activer_notifications %}
+                            <span class="badge bg-success">
+                                <i class="fas fa-check-circle me-1"></i> Activées
+                            </span>
+                            {% else %}
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-times-circle me-1"></i> Désactivées
+                            </span>
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <a href="{% url 'films:preferences' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-cog"></i> Gérer les préférences
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Admin Card -->
+            {% if user.is_staff %}
+            <div class="card mb-4" style="border-color: #f59e0b;">
+                <div class="card-header"
+                    style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: var(--bg-primary);">
+                    <i class="fas fa-shield-alt me-2"></i> Administrateur
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-3">Vous avez accès à l'interface d'administration.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'films:admin_films' %}" class="btn btn-warning btn-sm">
+                            <i class="fas fa-film"></i> Gérer Films
+                        </a>
+                        <a href="{% url 'films:admin_genres' %}" class="btn btn-warning btn-sm">
+                            <i class="fas fa-tags"></i> Gérer Genres
+                        </a>
+                        <a href="{% url 'films:admin_acteurs' %}" class="btn btn-warning btn-sm">
+                            <i class="fas fa-users"></i> Gérer Acteurs
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-bolt me-2"></i> Actions rapides
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'films:recommendations' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-star"></i> Mes recommandations
+                        </a>
+                        <a href="{% url 'films:favorites' %}" class="btn btn-outline-danger">
+                            <i class="fas fa-heart"></i> Mes favoris
+                        </a>
+                        <a href="{% url 'films:index' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-film"></i> Parcourir films
+                        </a>
+                        <hr>
+                        <a href="{% url 'films:logout' %}" class="btn btn-danger">
+                            <i class="fas fa-sign-out-alt"></i> Déconnexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

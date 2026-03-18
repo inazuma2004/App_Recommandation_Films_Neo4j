@@ -1,0 +1,187 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Gestion des Films - CineMatch Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Header -->
+    <div class="row mb-4 align-items-center">
+        <div class="col-lg-8">
+            <h1 class="mb-2">
+                <i class="fas fa-clapperboard text-primary"></i> Gestion des Films
+                <span class="badge bg-primary ms-2">{{ films.count }}</span>
+            </h1>
+            <p class="text-muted">Gérez tous les films de la plateforme</p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+            <a href="{% url 'films:create_film' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus-circle"></i> Ajouter un film
+            </a>
+        </div>
+    </div>
+
+    <!-- Admin Navigation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'films:admin_films' %}" class="btn btn-primary">
+                    <i class="fas fa-film"></i> Films
+                </a>
+                <a href="{% url 'films:admin_genres' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-tags"></i> Genres
+                </a>
+                <a href="{% url 'films:admin_acteurs' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-users"></i> Acteurs
+                </a>
+                <a href="{% url 'admin:index' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-shield-alt"></i> Django Admin
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if films %}
+    <!-- Table -->
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Affiche</th>
+                        <th>Titre</th>
+                        <th>Date sortie</th>
+                        <th>Note</th>
+                        <th>Genres</th>
+                        <th>Acteurs</th>
+                        <th>Favoris</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for film in films %}
+                    <tr>
+                        <td class="align-middle">
+                            <span class="badge bg-secondary">{{ film.id }}</span>
+                        </td>
+                        <td class="align-middle">
+                            {% if film.affiche %}
+                            <img src="{{ film.affiche.url }}" alt="{{ film.titre }}"
+                                style="width: 50px; height: 70px; object-fit: cover; border-radius: 6px;">
+                            {% else %}
+                            <div class="d-flex align-items-center justify-content-center"
+                                style="width: 50px; height: 70px; background: var(--bg-tertiary); border-radius: 6px;">
+                                <i class="fas fa-film text-muted"></i>
+                            </div>
+                            {% endif %}
+                        </td>
+                        <td class="align-middle">
+                            <a href="{% url 'films:film_detail' film.id %}" class="fw-semibold">
+                                {{ film.titre }}
+                            </a>
+                            <br>
+                            <small class="text-muted">{{ film.description|truncatewords:8 }}</small>
+                        </td>
+                        <td class="align-middle">
+                            <small>{{ film.date_sortie|date:"d/m/Y" }}</small>
+                        </td>
+                        <td class="align-middle">
+                            {% if film.note_imdb %}
+                            <span class="score-badge">
+                                <i class="fas fa-star"></i> {{ film.note_imdb }}
+                            </span>
+                            {% else %}
+                            <span class="badge bg-secondary">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td class="align-middle">
+                            {% for genre in film.genres.all %}
+                            <span class="badge bg-info mb-1">{{ genre.nom }}</span>
+                            {% empty %}
+                            <span class="text-muted">-</span>
+                            {% endfor %}
+                        </td>
+                        <td class="align-middle">
+                            <span class="badge bg-secondary">{{ film.acteurs.count }}</span>
+                        </td>
+                        <td class="align-middle">
+                            <span class="badge bg-danger">
+                                <i class="fas fa-heart me-1"></i>{{ film.favoris_users.count }}
+                            </span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <div class="d-flex gap-1 justify-content-center">
+                                <a href="{% url 'films:film_detail' film.id %}" class="btn btn-info btn-sm"
+                                    title="Voir">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'films:edit_film' film.id %}" class="btn btn-warning btn-sm"
+                                    title="Éditer">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'films:delete_film' film.id %}" class="btn btn-danger btn-sm"
+                                    title="Supprimer"
+                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce film ?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-4 mt-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body py-4">
+                    <i class="fas fa-film fa-2x mb-2" style="color: var(--accent-primary);"></i>
+                    <h3 class="mb-1" style="color: var(--accent-primary);">{{ films.count }}</h3>
+                    <p class="text-muted mb-0 small">Films totaux</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body py-4">
+                    <i class="fas fa-check-circle fa-2x mb-2 text-success"></i>
+                    <h3 class="mb-1 text-success">{{ films|length }}</h3>
+                    <p class="text-muted mb-0 small">Films actifs</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body py-4">
+                    <i class="fas fa-star fa-2x mb-2 text-warning"></i>
+                    <h3 class="mb-1 text-warning">8.5</h3>
+                    <p class="text-muted mb-0 small">Note moyenne</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body py-4">
+                    <i class="fas fa-heart fa-2x mb-2 text-danger"></i>
+                    <h3 class="mb-1 text-danger">{{ films|length }}</h3>
+                    <p class="text-muted mb-0 small">Total favoris</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="empty-state">
+        <i class="fas fa-film"></i>
+        <h5>Aucun film trouvé</h5>
+        <p>Commencez par ajouter votre premier film à la plateforme</p>
+        <a href="{% url 'films:create_film' %}" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> Ajouter un film
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

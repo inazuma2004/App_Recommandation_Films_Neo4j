@@ -1,0 +1,96 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Éditer Genre - CineMatch Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="mb-2">
+                <i class="fas fa-edit text-primary"></i> Éditer le Genre
+            </h1>
+            <p class="text-muted">Modifiez les informations du genre : <strong>{{ genre.nom }}</strong></p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Form -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Nom du genre -->
+                        <div class="mb-4">
+                            <label for="{{ form.nom.id_for_label }}" class="form-label">
+                                <i class="fas fa-tag"></i> Nom du genre
+                            </label>
+                            {{ form.nom }}
+                            {% if form.nom.errors %}
+                            <div class="invalid-feedback d-block">{{ form.nom.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label for="{{ form.description.id_for_label }}" class="form-label">
+                                <i class="fas fa-align-left"></i> Description
+                            </label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                            <div class="invalid-feedback d-block">{{ form.description.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <hr class="my-4" style="border-color: var(--glass-border);">
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Enregistrer les modifications
+                            </button>
+                            <a href="{% url 'films:admin_genres' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times"></i> Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle text-primary"></i> Informations
+                    </h5>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">ID</label>
+                        <p class="mb-0"><span class="badge bg-secondary">{{ genre.id }}</span></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Films associés</label>
+                        <p class="mb-0">
+                            <span class="badge bg-primary">
+                                <i class="fas fa-film me-1"></i> {{ genre.films.count }} film(s)
+                            </span>
+                        </p>
+                    </div>
+                    <div>
+                        <label class="form-label text-muted small">Créé le</label>
+                        <p class="mb-0">{{ genre.created_at|date:"d/m/Y H:i" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{% url 'films:delete_genre' genre.id %}" class="btn btn-danger w-100"
+                onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce genre ?')">
+                <i class="fas fa-trash"></i> Supprimer ce genre
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

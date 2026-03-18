@@ -1,0 +1,184 @@
+{% extends 'films/base.html' %}
+
+{% block title %}CineMatch - Accueil{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-film"></i> Bienvenue sur CineMatch
+        </h1>
+        <p class="lead mb-5">
+            Découvrez les films qui vous correspondent grâce à notre système de recommandation intelligent basé sur l'IA
+        </p>
+
+        {% if not user.is_authenticated %}
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'films:register' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-user-plus"></i> Créer un compte
+            </a>
+            <a href="{% url 'films:login' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Se connecter
+            </a>
+        </div>
+        {% else %}
+        <a href="{% url 'films:recommendations' %}" class="btn btn-light btn-lg">
+            <i class="fas fa-star"></i> Voir mes recommandations
+        </a>
+        {% endif %}
+    </div>
+</section>
+
+<div class="container py-5">
+    <!-- Genre Filter Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        <i class="fas fa-filter text-primary"></i> Filtrer par genre
+                    </h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'films:index' %}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-th-large me-1"></i> Tous ({{ total_films }})
+                        </a>
+                        {% for genre in genres %}
+                        <a href="?genre={{ genre.id }}" class="btn btn-outline-secondary btn-sm">
+                            {{ genre.nom }} <span class="badge bg-secondary ms-1">{{ genre.films.count }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Films Section Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <h2 class="mb-0">
+                    <i class="fas fa-clapperboard text-primary"></i> Nos Films
+                </h2>
+                <span class="badge bg-primary">
+                    <i class="fas fa-film me-1"></i> {{ films|length }} films
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Films Grid -->
+    {% if films %}
+    <div class="row g-4">
+        {% for film in films %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card film-card h-100">
+                <!-- Poster -->
+                <div class="position-relative overflow-hidden">
+                    {% if film.affiche %}
+                    <img src="{{ film.affiche.url }}" class="card-img-top film-poster" alt="{{ film.titre }}">
+                    {% else %}
+                    <div class="card-img-top d-flex align-items-center justify-content-center"
+                        style="height: 280px; background: linear-gradient(135deg, #1a1a1a, #2a2a2a);">
+                        <i class="fas fa-film fa-4x text-muted"></i>
+                    </div>
+                    {% endif %}
+
+                    <!-- Rating Badge -->
+                    {% if film.note_imdb is not None %}
+                    <div class="position-absolute top-0 end-0 m-2">
+                        <span class="score-badge">
+                            <i class="fas fa-star"></i> {{ film.note_imdb }}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <!-- Title -->
+                    <h5 class="card-title text-truncate" title="{{ film.titre }}">{{ film.titre }}</h5>
+
+                    <!-- Date -->
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-calendar-alt text-primary me-1"></i>
+                            {{ film.date_sortie|date:"d/m/Y" }}
+                        </small>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="card-text small flex-grow-1">
+                        {{ film.description|truncatewords:12 }}
+                    </p>
+
+                    <!-- Genres -->
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        {% for genre in film.genres.all %}
+                        <span class="badge bg-info">{{ genre.nom }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Action Button -->
+                    <a href="{% url 'films:film_detail' film.id %}" class="btn btn-primary btn-sm w-100">
+                        <i class="fas fa-play-circle me-1"></i> Voir détails
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav aria-label="Navigation des pages" class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">
+                    <i class="fas fa-angle-double-left"></i>
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                    <i class="fas fa-angle-left"></i>
+                </a>
+            </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                    <i class="fas fa-angle-right"></i>
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                    <i class="fas fa-angle-double-right"></i>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+    {% else %}
+    <!-- Empty State -->
+    <div class="empty-state">
+        <i class="fas fa-film"></i>
+        <h5>Aucun film disponible</h5>
+        <p>Revenez bientôt pour découvrir notre collection !</p>
+        {% if user.is_staff %}
+        <a href="{% url 'films:create_film' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Ajouter un film
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

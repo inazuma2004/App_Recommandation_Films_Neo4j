@@ -1,0 +1,113 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Inscription - CineMatch{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card glass-card">
+                <div class="card-body p-4 p-md-5">
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <div class="profile-avatar mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user-plus" style="font-size: 2rem;"></i>
+                        </div>
+                        <h2 class="mb-1">Créer un compte</h2>
+                        <p class="text-muted">Rejoignez CineMatch gratuitement</p>
+                    </div>
+
+                    <!-- Register Form -->
+                    <form method="POST" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Nom complet -->
+                        <div class="mb-3">
+                            <label for="{{ form.nom.id_for_label }}" class="form-label">
+                                <i class="fas fa-user"></i> Nom complet
+                            </label>
+                            <input type="text" class="form-control {% if form.nom.errors %}is-invalid{% endif %}"
+                                id="{{ form.nom.id_for_label }}" name="{{ form.nom.name }}" placeholder="Jean Dupont"
+                                required>
+                            {% if form.nom.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.nom.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                id="{{ form.email.id_for_label }}" name="{{ form.email.name }}"
+                                placeholder="jean@example.com" required>
+                            {% if form.email.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.email.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Mot de passe -->
+                        <div class="mb-3">
+                            <label for="{{ form.password1.id_for_label }}" class="form-label">
+                                <i class="fas fa-lock"></i> Mot de passe
+                            </label>
+                            <input type="password"
+                                class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+                                id="{{ form.password1.id_for_label }}" name="{{ form.password1.name }}"
+                                placeholder="Créez un mot de passe sécurisé" required>
+                            {% if form.password1.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.password1.errors.0 }}
+                            </div>
+                            {% endif %}
+                            <small class="form-text text-muted d-block mt-2">
+                                <ul class="mb-0 ps-3" style="font-size: 0.8rem;">
+                                    <li>Au moins 8 caractères</li>
+                                    <li>Pas seulement des chiffres</li>
+                                    <li>Pas un mot courant</li>
+                                </ul>
+                            </small>
+                        </div>
+
+                        <!-- Confirmer mot de passe -->
+                        <div class="mb-4">
+                            <label for="{{ form.password2.id_for_label }}" class="form-label">
+                                <i class="fas fa-lock"></i> Confirmer le mot de passe
+                            </label>
+                            <input type="password"
+                                class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+                                id="{{ form.password2.id_for_label }}" name="{{ form.password2.name }}"
+                                placeholder="Confirmez votre mot de passe" required>
+                            {% if form.password2.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.password2.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary w-100 btn-lg mb-4">
+                            <i class="fas fa-user-plus"></i> Créer mon compte
+                        </button>
+                    </form>
+
+                    <hr>
+
+                    <!-- Login Link -->
+                    <p class="text-center text-muted mb-0">
+                        Vous avez déjà un compte ?
+                        <a href="{% url 'films:login' %}" class="text-primary fw-semibold">
+                            Se connecter
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
